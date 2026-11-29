@@ -134,9 +134,16 @@ links.forEach(function(a,i){a.addEventListener('click',function(){lock=i;mark(i)
  if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}})});
 var mono=document.querySelector('.mono');if(mono)mono.addEventListener('click',function(){lock=-2;mark(-1)});
 ['wheel','touchmove','keydown'].forEach(function(ev){window.addEventListener(ev,function(){lock=-1},{passive:true})});
-function upd(){tick=0;if(lock>=0)return mark(lock);if(lock===-2)return window.scrollY<5?(lock=-1,mark(-1)):mark(-1);var off=document.querySelector('.top').offsetHeight+24,cur=-1;
- secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=off)cur=i});
- if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs.length-1;
+function upd(){tick=0;if(lock>=0)return mark(lock);if(lock===-2)return window.scrollY<5?(lock=-1,mark(-1)):mark(-1);var off=document.querySelector('.top').offsetHeight+24,cur=-1,y=window.scrollY,
+ max=document.documentElement.scrollHeight-window.innerHeight;
+ /* 각 섹션이 켜지는 스크롤 위치. 끝에 가까워 위로 못 올라오는 섹션들은 남은 스크롤 구간에 고르게 나눠 배치 */
+ var at=secs.map(function(s){return s?s.getBoundingClientRect().top+y-off:Infinity}),k=-1;
+ for(var i=0;i<at.length;i++)if(at[i]>max-1){k=i;break}
+ if(k>=0){var j0=Math.max(k-1,0),st=Math.min(at[j0],max),n=at.length-j0;
+  if(k===0)st=Math.max(0,max-1);
+  for(var j=0;j<n;j++)at[j0+j]=n>1?st+(max-st)*(j/(n-1)):st;
+  at[at.length-1]=Math.min(at[at.length-1],max-2)}
+ at.forEach(function(a,i){if(a<=y+1)cur=i});
  mark(cur)}
 window.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});upd()})();
 (function(){var b=document.getElementById('theme'),r=document.documentElement;
