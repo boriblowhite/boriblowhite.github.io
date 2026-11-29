@@ -4,120 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sungmin Yang</title>
-<meta name="description" content="Learning how the dynamic world unfolds through video, and putting that knowledge to work in video understanding and generation.">
+<meta name="description" content="Learning representations of how the dynamic world unfolds from video, and putting them to work in video applications.">
 <meta property="og:title" content="Sungmin Yang">
-<meta property="og:description" content="Learning how the dynamic world unfolds through video, and putting that knowledge to work in video understanding and generation.">
+<meta property="og:description" content="Learning representations of how the dynamic world unfolds from video, and putting them to work in video applications.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b1e32'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ESY%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+KR:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+KR:wght@400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" crossorigin="anonymous">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
-:root{--bg:#fbfaf8;--bg-elev:#fff;--ink:#1d1a1b;--ink-soft:#3f3a3c;--muted:#76696d;--line:#ebe6e4;
---accent:#7b1e32;--accent-hover:#5e1626;--accent-soft:#f5e9ec;--accent-ink:#6a1a2b;
---shadow:0 1px 2px rgba(60,20,30,.04),0 2px 8px rgba(60,20,30,.05);--radius:12px;color-scheme:light}
-:root[data-theme=dark]{--bg:#161214;--bg-elev:#1e191b;--ink:#efe9ea;--ink-soft:#d6cdd0;--muted:#a39599;--line:#2f2729;
---accent:#e08a9b;--accent-hover:#f0a8b6;--accent-soft:#3a2227;--accent-ink:#f3c3cd;--shadow:none;color-scheme:dark}
+:root{--bg:#fdfcfa;--paper:#fff;--ink:#1c1819;--ink-soft:#433d3f;--muted:#7a6f72;--line:#ece7e4;
+--accent:#7b1e32;--accent-hover:#5e1626;--accent-soft:#f4e8eb;color-scheme:light}
+:root[data-theme=dark]{--bg:#141112;--paper:#1c1718;--ink:#f0eaeb;--ink-soft:#d4cbce;--muted:#a09396;--line:#2d2527;
+--accent:#e08a9b;--accent-hover:#f0a8b6;--accent-soft:#3a2227;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
-.topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(12px);
--webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
-.topnav-in{max-width:1080px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:22px}
-.brand{font-family:'Newsreader',Georgia,serif;font-size:19px;font-weight:500;color:var(--ink);margin-right:auto}
-.brand:hover{text-decoration:none;color:var(--accent)}
-.topnav nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
-.topnav nav a,.topnav .cvlink{color:var(--ink-soft);font-size:14px;white-space:nowrap}
-.topnav nav a:hover,.topnav .cvlink:hover{color:var(--accent);text-decoration:none}
-.theme{background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;width:32px;height:32px;cursor:pointer;flex:none}
-.theme:hover{color:var(--accent);border-color:var(--accent)}
-.page{max-width:1080px;margin:0 auto;padding:40px 24px 64px;display:grid;grid-template-columns:250px 1fr;gap:56px}
-.page>*{min-width:0}
-.side{position:sticky;top:96px;align-self:start;text-align:center}
-.avatar{width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px;border:1px solid var(--line)}
-.avatar-empty{display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);
-font-family:'Newsreader',Georgia,serif;font-size:52px}
-.name{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
-.name-ko{display:block;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:400;color:var(--muted);margin-top:6px}
-.role{margin:0 0 12px;font-size:14px;color:var(--ink-soft);line-height:1.55}
-.muted{color:var(--muted)}
-.mail{font-size:13.5px;color:var(--muted);margin:0 0 12px;word-break:break-all}
-.icons{display:flex;justify-content:center;gap:14px;font-size:19px;margin-bottom:6px}
-.icons a{color:var(--ink-soft)}.icons a:hover{color:var(--accent);text-decoration:none}
-.interest-card{margin-top:20px;padding:14px 14px 12px;background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.ic-h{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.chips li{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
-main section{margin-bottom:44px}
-.sec-h{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:26px;line-height:1.25;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.sec-h::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle;position:relative;top:-3px}
-main p{margin:0 0 12px;color:var(--ink-soft)}
-main strong{color:var(--ink);font-weight:600}
-.news-list,.pub-list,.rows{list-style:none;margin:0;padding:0}
-.news-list li{display:flex;gap:16px;padding:6px 0}
-.date{flex:none;width:76px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
-.legend{font-size:13px;color:var(--muted);margin:-6px 0 12px}
-.pub-list{display:flex;flex-direction:column;gap:14px}
-.pub{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px;background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.pub-badge{align-self:start;text-align:center;padding:14px 6px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;line-height:1.3;letter-spacing:.02em}
-.pub-badge.pending{background:var(--accent-soft);color:var(--accent-ink)}
-.pub-title{font-size:16px;font-weight:600;line-height:1.4;margin:0 0 4px;color:var(--ink)}
-.pub-authors{font-size:14px;color:var(--ink-soft)}
-.me{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1.5px}
-.pub-venue{font-size:14px;font-style:italic;color:var(--muted);margin-top:2px}
-.pub-links{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.btn{font-size:12.5px;padding:2px 10px;border:1px solid var(--accent);border-radius:999px;color:var(--accent)}
-.btn:hover{background:var(--accent);color:#fff;text-decoration:none}
-.rows li{display:flex;gap:16px;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}
-.rows li:last-child{border-bottom:0}
-.row-title{font-weight:600;color:var(--ink)}
-.row-sub{font-size:14px;color:var(--ink-soft)}
-.row-note{font-size:14px;color:var(--muted)}
-.row-date{flex:none;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-footer{max-width:1080px;margin:0 auto;padding:20px 24px 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-@media (max-width:860px){.page{grid-template-columns:1fr;gap:28px;padding-top:28px}.side{position:static}
-.topnav nav{display:none}}
-@media (max-width:480px){.page{padding:24px 16px 44px}.pub{grid-template-columns:1fr}.pub-badge{justify-self:start;padding:6px 12px}
-.pub-badge br{display:none}.rows li{flex-direction:column;gap:2px}.row-date{text-align:left}}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:20px;height:64px;border-bottom:1px solid var(--line)}
+.mono{font-family:'Newsreader',Georgia,serif;font-size:20px;font-style:italic;color:var(--accent);margin-right:auto;letter-spacing:.01em}
+.mono:hover{text-decoration:none}
+.top nav{display:flex;gap:20px}
+.top nav a{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.top nav a:hover{color:var(--accent);text-decoration:none}
+.theme{background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:6px}
+.theme:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1fr 210px;gap:48px;padding:56px 0 48px;align-items:start}
+.eyebrow{margin:0 0 6px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.name{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;margin:0 0 8px;letter-spacing:-.015em}
+.name-ko{font-family:'Noto Sans KR',sans-serif;font-size:17px;color:var(--muted);letter-spacing:0;margin-left:6px;vertical-align:middle}
+.aff{margin:0 0 22px;color:var(--ink-soft);font-size:15px}
+.bio p{margin:0 0 12px;color:var(--ink-soft)}
+.bio strong{color:var(--ink);font-weight:600}
+.interests{display:flex;align-items:baseline;gap:14px;margin:18px 0 20px;flex-wrap:wrap}
+.int-h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.interests ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.interests li{font-family:'Newsreader',Georgia,serif;font-size:19px;font-style:italic;color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:5px 13px;border:1px solid var(--line);border-radius:6px;color:var(--ink-soft);background:var(--paper)}
+.links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.photo{width:210px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block;box-shadow:12px 12px 0 var(--accent-soft)}
+:root[data-theme=dark] .photo{box-shadow:12px 12px 0 #3a2227}
+.photo-empty{display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);
+font-family:'Newsreader',Georgia,serif;font-size:56px;font-style:italic;box-shadow:none;border:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:36px 0;border-top:1px solid var(--line)}
+.sec-h{margin:4px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.pubs,.tl{list-style:none;margin:0;padding:0}
+.pub{padding-left:16px;border-left:2px solid var(--accent);margin-bottom:26px}
+.pub:last-child{margin-bottom:8px}
+.venue-tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.venue-tag.pending{color:var(--muted)}
+.pub:has(.pending){border-left-color:var(--line)}
+.pub-title{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:20px;line-height:1.35;margin:0 0 4px;color:var(--ink)}
+.pub-authors{font-size:14.5px;color:var(--ink-soft)}
+.me{font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--accent)}
+.pub-venue{font-size:14px;font-style:italic;color:var(--muted)}
+.pub-links{margin-top:4px;font-size:14px;display:flex;gap:14px}
+.pub-links a::before{content:"→ "}
+.legend{font-size:13px;color:var(--muted);margin:0}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:0 0 16px}
+.tl li:last-child{padding-bottom:0}
+.when{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:1px}
+.it-title{font-weight:600;color:var(--ink)}
+.it-sub{font-size:14.5px;color:var(--ink-soft)}
+.it-note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 48px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){
+.top nav{display:none}
+.hero{grid-template-columns:1fr;gap:24px;padding:36px 0 32px}
+.hero-photo{order:-1}.photo{width:132px;box-shadow:8px 8px 0 var(--accent-soft)}
+.photo-empty{font-size:40px;box-shadow:none}
+.name{font-size:38px}
+.sec{grid-template-columns:1fr;gap:14px;padding:28px 0}
+.tl li{grid-template-columns:1fr;gap:0}
+.when{font-size:13px}}
+@media (max-width:480px){.wrap{padding:0 16px}.name-ko{display:block;margin:6px 0 0}}
 </style>
 </head>
 <body>
-<header class="topnav"><div class="topnav-in">
-<a class="brand" href="#about">Sungmin Yang</a>
-<nav><a href="#about">About</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#honors">Honors</a></nav>
-<a class="cvlink" href="cv.pdf">CV</a>
+<div class="wrap">
+<header class="top">
+<a class="mono" href="#about">Sungmin Yang</a>
+<nav><a href="#publications">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#service">Service</a><a href="#honors">Honors</a></nav>
 <button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
-</div></header>
-<div class="page">
-
-<aside class="side">
-  <div class="avatar avatar-empty" aria-hidden="true">SY</div>
-  <h1 class="name">Sungmin Yang<span class="name-ko">양성민</span></h1>
-  <p class="role">Integrated M.S./Ph.D. Student<br>Graduate School of Data Science, Seoul National University<br><span class="muted">VIP Lab</span></p>
-  <p class="mail"><i class="fa-regular fa-envelope"></i> yangsp704@snu.ac.kr</p>
-  <div class="icons"><a href="mailto:yangsp704@snu.ac.kr" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><a href="cv.pdf" title="CV" aria-label="CV"><i class="fa-solid fa-file-lines"></i></a><a href="https://github.com/boriblowhite" title="GitHub" aria-label="GitHub" target=_blank rel=noopener><i class="fa-brands fa-github"></i></a><a href="https://www.linkedin.com/in/sungmin-yang-4a21a3210/" title="LinkedIn" aria-label="LinkedIn" target=_blank rel=noopener><i class="fa-brands fa-linkedin"></i></a></div>
-  <div class="interest-card"><div class="ic-h">Research Interests</div><ul class="chips"><li>Representation Learning</li><li>Video World Models</li><li>Video Understanding</li><li>Video Generation</li></ul></div>
-</aside>
-<main><section id="about"><h2 class="sec-h">About</h2><p>I am an integrated M.S./Ph.D. student at the Graduate School of Data Science, Seoul National University, advised by Prof. Joonseok Lee in the VIP Lab.</p><p>I am interested in <strong>representation learning</strong> and <strong>video-centric world models</strong>: how a model can learn what happens in a dynamic world from video, and how that knowledge can be put to work. I started with video summarization and understanding, and I have recently been extending this toward <strong>video generation</strong>, such as transforming viewpoints and generating live-like video from text or metadata.</p></section><section id="publications"><h2 class="sec-h">Publications</h2><p class="legend"><sup>*</sup> equal contribution</p><ul class="pub-list"><li class="pub"><div class="pub-badge">NeurIPS<br> 2026</div><div>
-<h3 class="pub-title">From Matching to Reasoning: Query-Aware Long Video Summarization</h3><div class="pub-authors">Mingu Kang, Sumin Kim, Hyunjin Lee, <span class="me">Sungmin Yang</span>, Yoori Oh, Joonseok Lee</div>
-<div class="pub-venue">Conference on Neural Information Processing Systems (NeurIPS) 2026</div><div class="pub-links"><a class="btn" href="https://neurips.cc/virtual/2026/loc/sydney/poster/155180" target="_blank" rel="noopener">Poster</a></div></div></li><li class="pub"><div class="pub-badge pending">Under<br> Review</div><div>
-<h3 class="pub-title">Do Not Stop at Frame Scoring: Learning to Compose Video Summaries</h3><div class="pub-authors">Sumin Kim<sup>*</sup>, Mingu Kang<sup>*</sup>, Minjun Kim, <span class="me">Sungmin Yang</span>, U Kang, Jaegul Choo, Yoori Oh, Joonseok Lee</div>
-<div class="pub-venue">Under review at ICLR 2027</div></div></li></ul></section><section id="education"><h2 class="sec-h">Education</h2><ul class="rows"><li><div class="row-main"><div class="row-title">Graduate School of Data Science, Seoul National University</div>
-<div class="row-sub">Integrated M.S./Ph.D. in Data Science · Advisor: Joonseok Lee</div></div>
-<div class="row-date">Sep 2026 – Present</div></li><li><div class="row-main"><div class="row-title">Hanyang University</div>
-<div class="row-sub">B.S. in Data Science</div></div>
-<div class="row-date">Mar 2020 – Aug 2026</div></li></ul></section><section id="experience"><h2 class="sec-h">Experience</h2><ul class="rows"><li><div class="row-main"><div class="row-title">Seoul National University, VIP Lab</div>
-<div class="row-sub">Research Intern · Advisor: Joonseok Lee</div>
-<div class="row-note">Conducted research on video summarization.</div></div>
-<div class="row-date">Nov 2025 – Aug 2026</div></li></ul></section><section id="honors"><h2 class="sec-h">Honors &amp; Scholarships</h2><ul class="rows"><li><div class="row-main"><div class="row-title">National Science and Engineering Undergraduate Scholarship</div><div class="row-sub">Korea Student Aid Foundation</div></div>
-<div class="row-date">2024 – 2025</div></li><li><div class="row-main"><div class="row-title">Academic Excellence Scholarship (2021 Fall)</div><div class="row-sub">Hanyang University</div></div>
-<div class="row-date">Aug 2021</div></li><li><div class="row-main"><div class="row-title">Academic Excellence Scholarship (2021 Spring)</div><div class="row-sub">Hanyang University</div></div>
-<div class="row-date">Feb 2021</div></li></ul></section></main>
+</header>
+<main>
+<section class="hero" id="about">
+  <div class="hero-text">
+    <p class="eyebrow">Integrated M.S./Ph.D. Student</p>
+    <h1 class="name">Sungmin Yang <span class="name-ko">양성민</span></h1>
+    <p class="aff">VIP Lab, Graduate School of Data Science, Seoul National University</p>
+    <div class="bio"><p>I am an integrated M.S./Ph.D. student at the Graduate School of Data Science, Seoul National University, advised by Prof. Joonseok Lee in the VIP Lab.</p><p>My research interests lie in <strong>representation learning</strong> and <strong>video-centric world models</strong>. I study how a model can learn, directly from video, representations that capture how a dynamic world evolves, such as how objects move, interact, and appear from different viewpoints. More broadly, I aim to put this understanding to work in video-based applications, from understanding long videos to generating new ones.</p></div>
+    <div class="interests"><span class="int-h">Interests</span><ul><li>Representation Learning</li><li>Video World Models</li></ul></div>
+    <div class="links"><a href="mailto:yangsp704@snu.ac.kr"><i class="fa-regular fa-envelope"></i>Email</a><a href="cv.pdf"><i class="fa-regular fa-file-lines"></i>CV</a><a href="https://github.com/boriblowhite" target=_blank rel=noopener><i class="fa-brands fa-github"></i>GitHub</a><a href="https://www.linkedin.com/in/sungmin-yang-4a21a3210/" target=_blank rel=noopener><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a></div>
+  </div>
+  <div class="hero-photo"><div class="photo photo-empty" aria-hidden="true">SY</div></div>
+</section><section id="publications" class="sec"><h2 class="sec-h">Publications</h2><div class="sec-b"><ul class="pubs"><li class="pub"><span class="venue-tag">NeurIPS 2026</span><h3 class="pub-title">From Matching to Reasoning: Query-Aware Long Video Summarization</h3>
+<div class="pub-authors">Mingu Kang, Sumin Kim, Hyunjin Lee, <span class="me">Sungmin Yang</span>, Yoori Oh, Joonseok Lee</div><div class="pub-venue">Conference on Neural Information Processing Systems (NeurIPS)</div><div class="pub-links"><a href="https://neurips.cc/virtual/2026/loc/sydney/poster/155180" target="_blank" rel="noopener">Poster</a></div></li><li class="pub"><span class="venue-tag pending">Under review · ICLR 2027</span><h3 class="pub-title">Do Not Stop at Frame Scoring: Learning to Compose Video Summaries</h3>
+<div class="pub-authors">Sumin Kim<sup>*</sup>, Mingu Kang<sup>*</sup>, Minjun Kim, <span class="me">Sungmin Yang</span>, U Kang, Jaegul Choo, Yoori Oh, Joonseok Lee</div></li></ul><p class="legend"><sup>*</sup> Equal contribution</p></div></section><section id="education" class="sec"><h2 class="sec-h">Education</h2><div class="sec-b"><ul class="tl"><li><span class="when">Sep 2026 – Present</span><div><div class="it-title">Graduate School of Data Science, Seoul National University</div><div class=it-sub>Integrated M.S./Ph.D. in Data Science · Advisor: Joonseok Lee</div></div></li><li><span class="when">Mar 2020 – Aug 2026</span><div><div class="it-title">Hanyang University</div><div class=it-sub>B.S. in Data Science</div></div></li></ul></div></section><section id="experience" class="sec"><h2 class="sec-h">Experience</h2><div class="sec-b"><ul class="tl"><li><span class="when">Nov 2025 – Aug 2026</span><div><div class="it-title">Seoul National University, VIP Lab</div><div class=it-sub>Research Intern · Advisor: Joonseok Lee</div><div class="it-note">Conducted research on video summarization.</div></div></li></ul></div></section><section id="service" class="sec"><h2 class="sec-h">Service</h2><div class="sec-b"><ul class="tl"><li><span class="when">2026</span><div><div class="it-title">Secondary Reviewer</div><div class=it-sub>Conference on Empirical Methods in Natural Language Processing (EMNLP)</div></div></li></ul></div></section><section id="honors" class="sec"><h2 class="sec-h">Honors</h2><div class="sec-b"><ul class="tl"><li><span class="when">2024 – 2025</span><div><div class="it-title">National Science and Engineering Undergraduate Scholarship</div><div class=it-sub>Korea Student Aid Foundation</div></div></li><li><span class="when">Aug 2021</span><div><div class="it-title">Academic Excellence Scholarship (2021 Fall)</div><div class=it-sub>Hanyang University</div></div></li><li><span class="when">Feb 2021</span><div><div class="it-title">Academic Excellence Scholarship (2021 Spring)</div><div class=it-sub>Hanyang University</div></div></li></ul></div></section></main>
+<footer><span>© 2026 Sungmin Yang</span><span>Last updated Nov 29, 2026</span></footer>
 </div>
-<footer>© 2026 Sungmin Yang · Last updated Nov 29, 2026</footer>
 <script>
 (function(){var b=document.getElementById('theme'),r=document.documentElement;
 function icon(){b.innerHTML=r.dataset.theme==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'}
