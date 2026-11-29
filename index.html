@@ -132,8 +132,9 @@ function mark(cur){links.forEach(function(a,i){a.classList.toggle('on',i===cur)}
  var on=links[cur];if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth)on.parentNode.scrollLeft=on.offsetLeft-24}
 links.forEach(function(a,i){a.addEventListener('click',function(){lock=i;mark(i);var h=secs[i]&&secs[i].querySelector('.sec-h');
  if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}})});
+var mono=document.querySelector('.mono');if(mono)mono.addEventListener('click',function(){lock=-2;mark(-1)});
 ['wheel','touchmove','keydown'].forEach(function(ev){window.addEventListener(ev,function(){lock=-1},{passive:true})});
-function upd(){tick=0;if(lock>=0)return mark(lock);var off=document.querySelector('.top').offsetHeight+24,cur=-1;
+function upd(){tick=0;if(lock>=0)return mark(lock);if(lock===-2)return window.scrollY<5?(lock=-1,mark(-1)):mark(-1);var off=document.querySelector('.top').offsetHeight+24,cur=-1;
  secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=off)cur=i});
  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs.length-1;
  mark(cur)}
