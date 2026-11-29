@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog · Sungmin Yang</title>
-<meta name="description" content="논문 리뷰와 연구 기록">
+<meta name="description" content="논문 리뷰와 개념 정리">
 <meta property="og:title" content="Blog · Sungmin Yang">
-<meta property="og:description" content="논문 리뷰와 연구 기록">
+<meta property="og:description" content="논문 리뷰와 개념 정리">
 <link rel="alternate" type="application/rss+xml" title="Sungmin Yang · Blog" href="/blog/feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23222222'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ESY%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,6 +126,7 @@ body{font-family:'Inter Tight','Noto Sans KR',-apple-system,BlinkMacSystemFont,'
 .tags a{color:var(--muted)}.tags a:hover{color:var(--accent)}
 .cat{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--accent);margin-right:2px}
 .empty{padding:28px 0;margin:0;color:var(--muted)}
+.private-banner{margin:24px 0 0;padding:8px 14px;border:1px dashed var(--line);border-radius:6px;font-size:13px;color:var(--muted)}
 .post{max-width:720px;padding:48px 0 24px}
 .post-meta{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .post h1{font-family:var(--head);font-weight:500;font-size:38px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.01em;word-break:keep-all}
@@ -165,9 +166,9 @@ body{font-family:'Inter Tight','Noto Sans KR',-apple-system,BlinkMacSystemFont,'
 <nav><a href="/">Home</a><a href="/blog/">Blog</a><a href="/cv.pdf">CV</a></nav>
 <button class="theme" id="theme" aria-label="Toggle theme" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
 </header>
-<main><section class="blog-head"><h1>Blog</h1><p>논문 리뷰와 연구 기록</p>
-<div class="questions"><div class="q-h">Questions I keep asking</div><ol><li>모델은 영상에서 어떤 표현을 배우고, 그 표현에는 무엇이 담기는가?</li><li>시간과 변화는 어떻게 모델링되며, 예측할 수 없는 세상을 어디까지 설명할 수 있는가?</li><li>이해에 쓰는 표현과 생성에 쓰는 표현은 같은 것이 될 수 있는가?</li></ol></div></section>
-<nav class="tabs" aria-label="Categories"><button class="tab" data-k="category" data-v="">전체 <span>0</span></button><button class="tab" data-k="category" data-v="paper-review" data-desc="논문 한 편을 읽고 문제, 핵심 아이디어, 실험, 배울 점을 정리합니다.">논문리뷰 <span>0</span></button><button class="tab" data-k="category" data-v="concepts" data-desc="논문을 읽다 막힌 배경 개념을 처음부터 정리합니다.">개념 정리 <span>0</span></button><button class="tab" data-k="category" data-v="questions" data-desc="읽으며 생긴 질문 하나를 붙잡고 여러 논문을 엮어 답을 찾아봅니다.">질문 노트 <span>0</span></button><button class="tab" data-k="category" data-v="research" data-desc="연구를 진행하며 시도한 것, 실패한 것, 배운 것을 기록합니다.">연구 노트 <span>0</span></button></nav><p class="tab-desc" id="tab-desc"></p>
+<main><section class="blog-head"><h1>Blog</h1><p>논문 리뷰와 개념 정리</p>
+</section>
+<nav class="tabs" aria-label="Categories"><button class="tab" data-k="category" data-v="">전체 <span>0</span></button><button class="tab" data-k="category" data-v="paper-review" data-desc="논문 한 편을 읽고 문제, 핵심 아이디어, 실험, 배울 점을 정리합니다.">논문리뷰 <span>0</span></button><button class="tab" data-k="category" data-v="concepts" data-desc="논문을 읽다 막힌 배경 개념을 처음부터 정리합니다.">개념 정리 <span>0</span></button></nav><p class="tab-desc" id="tab-desc"></p>
 <div class="topics"><div class="q-h">Topics</div><div class="chips"><button class="chip pri" data-k="tags" data-v="representation-learning">Representation Learning</button><button class="chip pri" data-k="tags" data-v="world-models">Video World Models</button><button class="chip" data-k="tags" data-v="video-understanding">Video Understanding</button><button class="chip" data-k="tags" data-v="video-generation">Video Generation</button><button class="chip" data-k="tags" data-v="self-supervised">Self-Supervised Learning</button><button class="chip" data-k="tags" data-v="generative-models">Generative Models</button><button class="chip" data-k="tags" data-v="temporal-modeling">Temporal Modeling</button><button class="chip" data-k="tags" data-v="video-summarization">Video Summarization</button><button class="chip" data-k="tags" data-v="egocentric">Egocentric Video</button><button class="chip" data-k="tags" data-v="viewpoint">Viewpoint &amp; 3D</button></div></div>
 <ul class="posts"></ul><p class="empty" id="empty">아직 글이 없습니다.</p></main>
 <footer><span>© 2026 Sungmin Yang</span><span><a href="/blog/feed.xml">RSS</a></span></footer>
