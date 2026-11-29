@@ -20,18 +20,21 @@
 :root[data-theme=dark]{--bg:#efe6d5;--paper:#f7f0e2;--ink:#2b1d1f;--ink-soft:#4a383a;--muted:#7f6c68;--line:#dccdb4;
 --accent:#7a1631;--accent-hover:#5a0f23;--accent-soft:#e7d5c9;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
 -webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:880px;margin:0 auto;padding:0 28px}
-.top{display:flex;align-items:center;gap:20px;height:64px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;height:64px;border-bottom:1px solid var(--line);
+background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:saturate(160%) blur(10px);backdrop-filter:saturate(160%) blur(10px)}
+.top::before{content:"";position:absolute;inset:0 -100vw;background:inherit;z-index:-1;border-bottom:inherit}
 .mono{font-family:var(--head);font-size:20px;font-style:italic;color:var(--accent);margin-right:auto;letter-spacing:.01em}
 .mono:hover{text-decoration:none}
 .top nav{display:flex;gap:20px}
 .top nav a{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.top nav a:hover{color:var(--accent);text-decoration:none}
+.top nav a:hover,.top nav a.on{color:var(--ink);text-decoration:none}
+.top nav a.on{box-shadow:0 1.5px 0 var(--ink)}
 .theme{background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:6px}
 .theme:hover{color:var(--accent)}
 .hero{display:grid;grid-template-columns:1fr 210px;gap:48px;padding:56px 0 48px;align-items:start}
@@ -80,7 +83,11 @@ font-family:var(--head);font-size:56px;font-style:italic;box-shadow:none;border:
 .it-note{font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:22px 0 48px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:760px){
-.top nav{display:none}
+html{scroll-padding-top:104px}
+.top{flex-wrap:wrap;height:auto;gap:0 12px;padding:10px 0 0}
+.top nav{order:3;width:100%;gap:18px;overflow-x:auto;scrollbar-width:none;padding:8px 0 10px;-webkit-overflow-scrolling:touch}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font-size:12px;white-space:nowrap}
 .hero{grid-template-columns:1fr;gap:24px;padding:36px 0 32px}
 .hero-photo{order:-1}.photo{width:120px}
 .photo-empty{font-size:40px;box-shadow:none}
@@ -90,6 +97,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 48px;font-size:13px;color
 .when{font-size:13px}}
 @media (max-width:480px){.wrap{padding:0 16px}.bio p{font-size:15.5px;line-height:1.72;margin-bottom:14px}}
 </style>
+
 </head>
 <body>
 <div class="wrap">
@@ -115,6 +123,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 48px;font-size:13px;color
 <footer><span>© 2026 Sungmin Yang</span><span>Last updated Nov 30, 2026</span></footer>
 </div>
 <script>
+(function(){var links=[].slice.call(document.querySelectorAll('.top nav a[href^="#"]'));if(!links.length)return;
+var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tick=0;
+function upd(){tick=0;var off=document.querySelector('.top').offsetHeight+24,cur=-1;
+ secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=off)cur=i});
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs.length-1;
+ links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+ var on=links[cur];if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth)on.parentNode.scrollLeft=on.offsetLeft-24}
+window.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});upd()})();
 (function(){var b=document.getElementById('theme'),r=document.documentElement;
 function icon(){b.innerHTML=r.dataset.theme==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'}
 icon();b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}icon()}})();
