@@ -35,6 +35,8 @@ background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:
 .top nav a{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .top nav a:hover,.top nav a.on{color:var(--ink);text-decoration:none}
 .top nav a.on{box-shadow:0 1.5px 0 var(--ink)}
+@keyframes flash{0%,35%{background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 13%,transparent)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+.sec-h.flash{animation:flash 1.4s ease-out;border-radius:2px}
 .theme{background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:6px}
 .theme:hover{color:var(--accent)}
 .hero{display:grid;grid-template-columns:1fr 210px;gap:48px;padding:56px 0 48px;align-items:start}
@@ -97,7 +99,7 @@ html{scroll-padding-top:104px}
 .when{font-size:13px}}
 @media (max-width:480px){.wrap{padding:0 16px}.bio p{font-size:15.5px;line-height:1.72;margin-bottom:14px}}
 </style>
-
+<script data-goatcounter="https://boriblowhite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -125,11 +127,16 @@ html{scroll-padding-top:104px}
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll('.top nav a[href^="#"]'));if(!links.length)return;
 var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tick=0;
-function upd(){tick=0;var off=document.querySelector('.top').offsetHeight+24,cur=-1;
+var lock=-1;
+function mark(cur){links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+ var on=links[cur];if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth)on.parentNode.scrollLeft=on.offsetLeft-24}
+links.forEach(function(a,i){a.addEventListener('click',function(){lock=i;mark(i);var h=secs[i]&&secs[i].querySelector('.sec-h');
+ if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}})});
+['wheel','touchmove','keydown'].forEach(function(ev){window.addEventListener(ev,function(){lock=-1},{passive:true})});
+function upd(){tick=0;if(lock>=0)return mark(lock);var off=document.querySelector('.top').offsetHeight+24,cur=-1;
  secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=off)cur=i});
  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs.length-1;
- links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
- var on=links[cur];if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth)on.parentNode.scrollLeft=on.offsetLeft-24}
+ mark(cur)}
 window.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});upd()})();
 (function(){var b=document.getElementById('theme'),r=document.documentElement;
 function icon(){b.innerHTML=r.dataset.theme==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'}

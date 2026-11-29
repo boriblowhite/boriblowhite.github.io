@@ -7,7 +7,7 @@
 <meta name="description" content="논문 리뷰와 개념 정리">
 <meta property="og:title" content="Blog · Sungmin Yang">
 <meta property="og:description" content="논문 리뷰와 개념 정리">
-<link rel="alternate" type="application/rss+xml" title="Sungmin Yang · Blog" href="/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Sungmin Yang · Blog" href="/blog/feed.xml"><script data-goatcounter="https://boriblowhite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23222222'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ESY%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
@@ -37,6 +37,8 @@ background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:
 .top nav a{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .top nav a:hover,.top nav a.on{color:var(--ink);text-decoration:none}
 .top nav a.on{box-shadow:0 1.5px 0 var(--ink)}
+@keyframes flash{0%,35%{background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 13%,transparent)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+.sec-h.flash{animation:flash 1.4s ease-out;border-radius:2px}
 .theme{background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:6px}
 .theme:hover{color:var(--accent)}
 .hero{display:grid;grid-template-columns:1fr 210px;gap:48px;padding:56px 0 48px;align-items:start}
