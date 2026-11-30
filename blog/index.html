@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 
 <script>try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>/* 새로고침하면 맨 위에서 다시 시작 (주소의 #섹션도 지움). 링크로 처음 들어온 #섹션 이동은 그대로 */
+try{var nv=performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);addEventListener('DOMContentLoaded',function(){scrollTo({top:0,behavior:'instant'})});addEventListener('pagehide',function(){history.scrollRestoration='auto'})}}catch(e){}</script>
 <style>
 /* 기본(라이트): 먹색 + 순백. 토글(다크): 와인 + 짙은 크림 (2026-11-30 사용자 선택) */
 :root{--head:'Playfair Display',Georgia,serif;--bg:#ffffff;--paper:#ffffff;--ink:#1c1a1a;--ink-soft:#3f3c3c;--muted:#767070;--line:#e8e6e4;
@@ -93,6 +95,10 @@ font-family:var(--head);font-size:56px;font-style:italic;box-shadow:none;border:
 .it-title{font-weight:600;color:var(--ink)}
 .it-sub{font-size:14.5px;color:var(--ink-soft)}
 .it-note{font-size:14px;color:var(--muted)}
+/* 페이지를 열거나 새로고침할 때 본문이 짧게 나타나는 효과 (새로고침이 눈에 보이게, 2026-11-30) */
+@keyframes enter{from{opacity:0}}
+main,footer{animation:enter .4s ease-out both}
+@media (prefers-reduced-motion:reduce){main,footer{animation:none}}
 footer{border-top:1px solid var(--line);padding:22px 0 48px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:760px){
 html{scroll-padding-top:104px}

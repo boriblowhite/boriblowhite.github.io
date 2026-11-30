@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" crossorigin="anonymous">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>/* 새로고침하면 맨 위에서 다시 시작 (주소의 #섹션도 지움). 링크로 처음 들어온 #섹션 이동은 그대로 */
+try{var nv=performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);addEventListener('DOMContentLoaded',function(){scrollTo({top:0,behavior:'instant'})});addEventListener('pagehide',function(){history.scrollRestoration='auto'})}}catch(e){}</script>
 <style>
 /* 기본(라이트): 먹색 + 순백. 토글(다크): 와인 + 짙은 크림 (2026-11-30 사용자 선택) */
 :root{--head:'Playfair Display',Georgia,serif;--bg:#ffffff;--paper:#ffffff;--ink:#1c1a1a;--ink-soft:#3f3c3c;--muted:#767070;--line:#e8e6e4;
@@ -91,6 +93,10 @@ font-family:var(--head);font-size:56px;font-style:italic;box-shadow:none;border:
 .it-title{font-weight:600;color:var(--ink)}
 .it-sub{font-size:14.5px;color:var(--ink-soft)}
 .it-note{font-size:14px;color:var(--muted)}
+/* 페이지를 열거나 새로고침할 때 본문이 짧게 나타나는 효과 (새로고침이 눈에 보이게, 2026-11-30) */
+@keyframes enter{from{opacity:0}}
+main,footer{animation:enter .4s ease-out both}
+@media (prefers-reduced-motion:reduce){main,footer{animation:none}}
 footer{border-top:1px solid var(--line);padding:22px 0 48px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:760px){
 html{scroll-padding-top:104px}
@@ -142,7 +148,11 @@ function mark(cur){links.forEach(function(a,i){a.classList.toggle('on',i===cur)}
 links.forEach(function(a,i){a.addEventListener('click',function(){lock=i;mark(i);var h=secs[i]&&secs[i].querySelector('.sec-h');
  if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}})});
 var mono=document.querySelector('.mono');if(mono)mono.addEventListener('click',function(){lock=-2;mark(-1)});
-['wheel','touchmove','keydown'].forEach(function(ev){window.addEventListener(ev,function(){lock=-1},{passive:true})});
+var moved=false;['wheel','touchmove','keydown'].forEach(function(ev){window.addEventListener(ev,function(){lock=-1;moved=true},{passive:true})});
+/* #섹션 링크로 처음 들어온 경우: 글꼴·사진이 늦게 로드되며 위치가 밀리므로 로드 후 다시 맞추고, 그 메뉴에 밑줄 고정 (2026-11-30) */
+(function(){var i=links.map(function(a){return a.getAttribute('href')}).indexOf(location.hash);if(i<0||!secs[i])return;lock=i;mark(i);
+ function fix(){if(!moved&&lock===i)secs[i].scrollIntoView({behavior:'instant'})}
+ window.addEventListener('load',fix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix)})();
 function upd(){tick=0;if(lock>=0)return mark(lock);if(lock===-2)return window.scrollY<5?(lock=-1,mark(-1)):mark(-1);var off=document.querySelector('.top').offsetHeight+24,cur=-1,y=window.scrollY,
  max=document.documentElement.scrollHeight-window.innerHeight;
  /* 각 섹션이 켜지는 스크롤 위치. 끝에 가까워 위로 못 올라오는 섹션들은 남은 스크롤 구간에 고르게 나눠 배치 */
