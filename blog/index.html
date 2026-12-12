@@ -190,7 +190,7 @@ body{font-family:'Inter Tight','Noto Sans KR',-apple-system,BlinkMacSystemFont,'
 <header class="top">
 <a class="mono" href="/">Sungmin Yang</a>
 <nav><a href="/">Home</a><a href="/blog/">Blog</a><a href="/cv.pdf">CV</a></nav>
-<button class="theme" id="theme" aria-label="Toggle theme" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+<button class="theme" id="theme" aria-label="Toggle coffee theme" title="Toggle coffee theme"><i class="fa-solid fa-mug-hot"></i></button>
 </header>
 <main><section class="blog-head"><h1>Blog</h1><p>논문 리뷰와 개념 정리</p>
 </section>
@@ -201,7 +201,7 @@ body{font-family:'Inter Tight','Noto Sans KR',-apple-system,BlinkMacSystemFont,'
 </div>
 <script>
 (function(){var b=document.getElementById('theme'),r=document.documentElement;
-function icon(){b.innerHTML=r.dataset.theme==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'}
+function icon(){b.innerHTML=r.dataset.theme==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-mug-hot"></i>'}
 icon();b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}icon()}})();
 </script>
 <script>
